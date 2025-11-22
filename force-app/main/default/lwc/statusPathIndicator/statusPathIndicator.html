@@ -1,0 +1,42 @@
+<template>
+    <div class={containerClass}>
+        <template if:true={stages}>
+            <template for:each={stages} for:item="stage">
+                <div key={stage.value} class="stage-item">
+                    <!-- Stage Circle -->
+                    <div class={stage.circleClass} data-value={stage.value}>
+                        <template if:true={stage.isCompleted}>
+                            <lightning-icon icon-name="utility:check" alternative-text="Completed" size="x-small"></lightning-icon>
+                        </template>
+                        <template if:false={stage.isCompleted}>
+                            <span class="stage-number">{stage.order}</span>
+                        </template>
+                    </div>
+
+                    <!-- Stage Label -->
+                    <div class={stage.labelClass}>
+                        {stage.label}
+                    </div>
+
+                    <!-- Connector Line (not shown for last item) -->
+                    <template if:false={stage.isLast}>
+                        <div class={stage.connectorClass}></div>
+                    </template>
+                </div>
+            </template>
+        </template>
+
+        <!-- Error Message -->
+        <template if:true={errorMessage}>
+            <div class="error-message">
+                <lightning-icon icon-name="utility:error" alternative-text="Error" size="small"></lightning-icon>
+                <span>{errorMessage}</span>
+            </div>
+        </template>
+
+        <!-- Loading Spinner -->
+        <template if:true={isLoading}>
+            <lightning-spinner alternative-text="Loading" size="small"></lightning-spinner>
+        </template>
+    </div>
+</template>
